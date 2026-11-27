@@ -1,0 +1,85 @@
+from turtle import *
+
+
+def draw(x,y):
+    t.goto(x,y)
+
+t = Turtle()
+t.shape('circle')
+t.width(5)
+t.ondrag(draw)
+
+def move(x,y):
+    t.penup()
+    t.goto(x,y)
+    t.pendown()
+
+def setwhite():
+    t.color('white')
+
+def setgreen():
+    t.color('green')
+
+def setblue():
+    t.color('blue')
+
+def setdarkblue():
+    t.color('darkblue')
+
+def setviolet():
+    t.color('violet')
+
+def setteal():
+    t.color('teal')
+
+def setred():
+    t.color('red')
+
+def setgrey():
+    t.color('grey')
+
+def setcoral():
+    t.color('coral')
+
+def setyellow():
+    t.color('yellow')
+
+def stepUp():
+    t.goto(t.xcor(), t.ycor() + 5)
+
+def stepDown():
+    t.goto(t.xcor(), t.ycor() - 5)
+
+def stepRight():
+    t.goto(t.xcor() + 5, t.ycor())
+
+def stepLeft():
+    t.goto(t.xcor() - 5, t.ycor())
+
+def beginfill():
+    t.begin_fill()
+
+def endfill():
+    t.end_fill()
+
+
+scr = t.getscreen()
+scr.onkey(setwhite, 'e')
+scr.onkey(setgreen, 'g')
+scr.onkey(setblue,  'b')
+scr.onkey(setdarkblue,  'o')
+scr.onkey(setviolet, 'v')
+scr.onkey(setteal, 't')
+scr.onkey(setcoral, 'c')
+scr.onkey(setgrey, 'h')
+scr.onkey(setred,  'r')
+scr.onkey(setyellow,  'y')
+scr.onkey(stepUp,  'Up')
+scr.onkey(stepDown,  'Down')
+scr.onkey(stepLeft,  'Left')
+scr.onkey(stepRight,  'Right')
+scr.onkey(beginfill,  'l')
+scr.onkey(endfill,  'k')
+
+scr.onscreenclick(move)
+scr.listen()
